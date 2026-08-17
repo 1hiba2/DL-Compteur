@@ -1,256 +1,393 @@
-# Application Web de Détection et Reconnaissance en Temps Réel des Chiffres d'un Compteur d'Eau
+# Real-Time Water Meter Digit Detection and Recognition Web Application
 
-Application web complète pour la détection et reconnaissance en temps réel des chiffres d'un compteur d'eau à partir d'une vidéo, utilisant Flask (backend) et React (frontend).
+A complete web application for real-time detection and recognition of water meter digits from video, using Flask for the backend and React for the frontend.
 
-## 🎯 Fonctionnalités
+## 🎯 Features
 
-- ✅ Détection des chiffres d'un compteur d'eau à partir d'une vidéo
-- ✅ Reconnaissance automatique des chiffres avec un modèle CNN pré-entraîné
-- ✅ Affichage en temps réel de la valeur du compteur
-- ✅ Correction logique des prédictions (un compteur ne diminue jamais)
-- ✅ Historisation des valeurs détectées toutes les 0.30 secondes
-- ✅ Support de 4 types de compteurs (T1, T2, T3, T4) avec zones de découpe spécifiques
+* ✅ Detect water meter digits from video
+* ✅ Automatically recognize digits using a pre-trained CNN model
+* ✅ Display the current meter reading in real time
+* ✅ Apply logical prediction correction, since a water meter reading should never decrease
+* ✅ Save prediction history every `0.30` seconds
+* ✅ Support 4 meter types: `T1`, `T2`, `T3`, and `T4`, each with specific digit crop zones
 
-## 📁 Structure du Projet
+## 📁 Project Structure
 
-```
+```text
 DL_Compteur/
-├── backend/                 # Application Flask
-│   ├── .venv/              # Environnement virtuel (à créer)
-│   ├── app.py              # Application Flask principale
-│   ├── requirements.txt    # Dépendances Python
+├── backend/                       # Flask application
+│   ├── .venv/                    # Virtual environment (to create)
+│   ├── app.py                    # Main Flask application
+│   ├── requirements.txt          # Python dependencies
 │   ├── config/
-│   │   └── digit_borders.py  # Zones de découpe des chiffres
+│   │   └── digit_borders.py      # Digit crop regions
 │   ├── services/
-│   │   ├── video_processor.py    # Traitement vidéo
-│   │   ├── digit_extractor.py    # Extraction des chiffres
-│   │   ├── preprocessing.py      # Prétraitement des images
-│   │   ├── predictor.py           # Prédictions CNN
-│   │   └── logic_validator.py     # Validation logique
+│   │   ├── video_processor.py    # Video processing
+│   │   ├── digit_extractor.py    # Digit extraction
+│   │   ├── preprocessing.py      # Image preprocessing
+│   │   ├── predictor.py          # CNN predictions
+│   │   └── logic_validator.py    # Logical validation
 │   └── model/
-│       └── cnn_model.h5     # Modèle CNN (à ajouter)
+│       └── cnn_model.h5           # CNN model (to add)
 │
-└── frontend/                # Application React
+└── frontend/                      # React application
     ├── src/
     │   ├── pages/
-    │   │   ├── Welcome.jsx      # Page d'accueil
-    │   │   └── Dashboard.jsx    # Tableau de bord
+    │   │   ├── Welcome.jsx        # Welcome page
+    │   │   └── Dashboard.jsx      # Dashboard
     │   ├── components/
-    │   │   ├── MeterSelector.jsx    # Sélection du compteur
-    │   │   ├── VideoPlayer.jsx     # Lecteur vidéo
-    │   │   └── PredictionTable.jsx # Tableau des prédictions
+    │   │   ├── MeterSelector.jsx  # Meter selection
+    │   │   ├── VideoPlayer.jsx    # Video player
+    │   │   └── PredictionTable.jsx # Prediction table
     │   ├── services/
-    │   │   └── api.js            # API client
+    │   │   └── api.js             # API client
     │   └── App.jsx
     └── package.json
 ```
 
-## 🚀 Installation et Démarrage
+## 🚀 Installation and Setup
 
-### Prérequis
+### Prerequisites
 
-- Python 3.8 ou supérieur
-- Node.js 16 ou supérieur
-- npm ou yarn
+* Python 3.8 or higher
+* Node.js 16 or higher
+* npm or yarn
 
-### Backend (Flask)
+## Backend - Flask
 
-1. **Naviguer vers le dossier backend :**
-   ```bash
-   cd backend
-   ```
+### 1. Navigate to the backend directory
 
-2. **Créer l'environnement virtuel :**
-   ```bash
-   # Windows
-   python -m venv .venv
-   
-   # Linux / macOS
-   python3 -m venv .venv
-   ```
+```bash
+cd backend
+```
 
-3. **Activer l'environnement virtuel :**
-   ```bash
-   # Windows
-   .venv\Scripts\activate
-   
-   # Linux / macOS
-   source .venv/bin/activate
-   ```
+### 2. Create a virtual environment
 
-4. **Installer les dépendances :**
-   ```bash
-   pip install -r requirements.txt
-   ```
+Windows:
 
-5. **Ajouter votre modèle CNN :**
-   - Placez votre modèle entraîné `cnn_model.h5` dans le dossier `backend/model/`
-   - Si vous n'avez pas de modèle, un modèle placeholder sera créé automatiquement (non entraîné)
+```bash
+python -m venv .venv
+```
 
-6. **Démarrer le serveur Flask :**
-   ```bash
-   python app.py
-   ```
-   
-   Le serveur démarre sur `http://localhost:5000`
+Linux / macOS:
 
-### Frontend (React)
+```bash
+python3 -m venv .venv
+```
 
-1. **Naviguer vers le dossier frontend :**
-   ```bash
-   cd frontend
-   ```
+### 3. Activate the virtual environment
 
-2. **Installer les dépendances :**
-   ```bash
-   npm install
-   ```
+Windows:
 
-3. **Démarrer le serveur de développement :**
-   ```bash
-   npm run dev
-   ```
-   
-   L'application démarre sur `http://localhost:3000`
+```bash
+.venv\Scripts\activate
+```
 
-## 📖 Utilisation
+Linux / macOS:
 
-1. **Accéder à l'application :**
-   - Ouvrir `http://localhost:3000` dans votre navigateur
+```bash
+source .venv/bin/activate
+```
 
-2. **Page d'accueil :**
-   - Cliquer sur le bouton "Commencer"
+### 4. Install dependencies
 
-3. **Sélection du compteur :**
-   - Choisir le type de compteur (T1, T2, T3 ou T4)
-   - Chaque type a des zones de découpe spécifiques prédéfinies
+```bash
+pip install -r requirements.txt
+```
 
-4. **Charger une vidéo :**
-   - Cliquer sur "📹 Charger une vidéo"
-   - Sélectionner une vidéo du compteur
+### 5. Add the CNN model
 
-5. **Traitement en temps réel :**
-   - La vidéo se lit automatiquement
-   - Les bounding boxes sont dessinées en temps réel
-   - La valeur détectée s'affiche au-dessus de la vidéo
-   - L'historique s'enregistre toutes les 0.30 secondes
+Place your trained model:
 
-6. **Visualiser l'historique :**
-   - Le tableau sous la vidéo affiche toutes les prédictions enregistrées
-   - Colonnes : Timestamp, Valeur brute, Statut, Valeur corrigée, Valeur finale
+```text
+cnn_model.h5
+```
+
+inside:
+
+```text
+backend/model/
+```
+
+If no model is available, a placeholder model is automatically created. This placeholder model is not trained and should only be used for development and testing.
+
+### 6. Start the Flask server
+
+```bash
+python app.py
+```
+
+The backend runs at:
+
+```text
+http://localhost:5000
+```
+
+## Frontend - React
+
+### 1. Navigate to the frontend directory
+
+```bash
+cd frontend
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start the development server
+
+```bash
+npm run dev
+```
+
+The application runs at:
+
+```text
+http://localhost:3000
+```
+
+## 📖 Usage
+
+### 1. Open the Application
+
+Open the following URL in your browser:
+
+```text
+http://localhost:3000
+```
+
+### 2. Welcome Page
+
+Click the **Start** button.
+
+### 3. Select a Meter Type
+
+Choose one of the supported meter types:
+
+```text
+T1
+T2
+T3
+T4
+```
+
+Each meter type uses predefined digit crop regions.
+
+### 4. Upload a Video
+
+Click:
+
+```text
+📹 Upload Video
+```
+
+Then select a video containing the water meter.
+
+### 5. Real-Time Processing
+
+During processing:
+
+* The video is processed automatically
+* Bounding boxes are drawn around the digit regions
+* The detected meter reading is displayed above the video
+* Prediction history is saved every `0.30` seconds
+
+### 6. View Prediction History
+
+The table below the video displays recorded predictions.
+
+Columns include:
+
+```text
+Timestamp
+Raw Value
+Status
+Corrected Value
+Final Value
+```
 
 ## 🔧 Configuration
 
-### Zones de découpe des chiffres
+### Digit Crop Regions
 
-Les zones sont définies dans `backend/config/digit_borders.py` pour chaque type de compteur :
-- **T1** : 8 zones de découpe
-- **T2** : 8 zones de découpe
-- **T3** : 8 zones de découpe
-- **T4** : 8 zones de découpe
+Digit regions are configured in:
 
-Chaque zone est définie par un tuple `(x, y, width, height)`.
+```text
+backend/config/digit_borders.py
+```
 
-### Prétraitement des images
+Each meter type contains 8 predefined digit crop regions:
 
-La fonction de prétraitement est définie dans `backend/services/preprocessing.py` :
-- Conversion en niveaux de gris
-- Redimensionnement à 20x32 pixels
-- Normalisation des valeurs entre 0 et 1
+* `T1`: 8 regions
+* `T2`: 8 regions
+* `T3`: 8 regions
+* `T4`: 8 regions
 
-### Validation logique
+Each region is defined as:
 
-Le système de validation dans `backend/services/logic_validator.py` :
-- Vérifie que la valeur ne diminue jamais (compteur d'eau)
-- Corrige automatiquement les valeurs incohérentes
-- Conserve l'historique pour un lissage éventuel
+```text
+(x, y, width, height)
+```
 
-## 🧪 Modèle CNN
+## Image Preprocessing
 
-### Modèle placeholder
+The preprocessing pipeline is implemented in:
 
-Si aucun modèle n'est fourni, un modèle placeholder est créé automatiquement. Ce modèle :
-- N'est **pas entraîné** (poids aléatoires)
-- Sert uniquement au développement et aux tests
-- Doit être remplacé par votre modèle entraîné
+```text
+backend/services/preprocessing.py
+```
 
-### Format du modèle
+Each digit image is processed using:
 
-- Format : `.h5` (Keras/TensorFlow)
-- Input : `(1, 32, 20, 1)` - Image en niveaux de gris 20x32
-- Output : `(10,)` - Probabilités pour les 10 classes (0-9)
+* Grayscale conversion
+* Resize to `20 × 32` pixels
+* Pixel normalization between `0` and `1`
 
-### Entraîner votre modèle
+## Logical Validation
 
-1. Préparer un dataset d'images de chiffres (0-9)
-2. Utiliser la fonction `preprocess_image_from_array` pour le prétraitement
-3. Entraîner un modèle CNN avec TensorFlow/Keras
-4. Sauvegarder le modèle au format `.h5`
-5. Placer le modèle dans `backend/model/cnn_model.h5`
+The validation system is implemented in:
 
-## 🐛 Dépannage
+```text
+backend/services/logic_validator.py
+```
 
-### Erreur d'import Python
+It:
 
-Si vous rencontrez des erreurs d'import, assurez-vous que :
-- L'environnement virtuel est activé
-- Vous êtes dans le dossier `backend` lors de l'exécution
-- Toutes les dépendances sont installées
+* Checks that the meter reading does not decrease
+* Automatically corrects inconsistent predictions
+* Stores previous readings for possible smoothing and validation
 
-### Le modèle n'est pas trouvé
+## 🧪 CNN Model
 
-- Vérifiez que `backend/model/cnn_model.h5` existe
-- Un modèle placeholder sera créé automatiquement si absent
-- Remplacez-le par votre modèle entraîné pour de vraies prédictions
+### Placeholder Model
 
-### Erreur CORS
+If no trained CNN model is available, the application creates a placeholder model automatically.
 
-- Le backend doit être démarré avant le frontend
-- Vérifiez que Flask-CORS est installé
-- Le proxy est configuré dans `vite.config.js`
+The placeholder model:
 
-### La vidéo ne se charge pas
+* Is **not trained**
+* Uses randomly initialized weights
+* Is intended only for development and testing
+* Must be replaced with a trained model for real predictions
 
-- Vérifiez le format de la vidéo (mp4, avi, mov, mkv, webm)
-- Assurez-vous que le serveur backend est actif
-- Vérifiez la console du navigateur pour les erreurs
+### Model Format
 
-## 📝 Notes importantes
+Expected model format:
 
-- ⚠️ **Environnement virtuel obligatoire** : Toutes les dépendances Python doivent être installées dans `.venv`
-- ⚠️ **Modèle requis** : Pour des prédictions réelles, un modèle CNN entraîné est nécessaire
-- ⚠️ **Validation logique** : Le système empêche les valeurs décroissantes (comportement d'un compteur d'eau)
-- ⚠️ **Historisation** : Les prédictions sont enregistrées toutes les 0.30 secondes
+```text
+.h5
+```
 
-## 🛠️ Technologies utilisées
+Input shape:
+
+```text
+(1, 32, 20, 1)
+```
+
+This represents a grayscale image of size `20 × 32`.
+
+Output shape:
+
+```text
+(10,)
+```
+
+The output represents probabilities for the 10 digit classes:
+
+```text
+0 1 2 3 4 5 6 7 8 9
+```
+
+## Training Your Own Model
+
+To train your own CNN model:
+
+1. Prepare a dataset containing digit images from `0` to `9`
+2. Use `preprocess_image_from_array` for preprocessing
+3. Train a CNN using TensorFlow/Keras
+4. Save the trained model in `.h5` format
+5. Place the model at:
+
+```text
+backend/model/cnn_model.h5
+```
+
+## 🐛 Troubleshooting
+
+### Python Import Error
+
+If you encounter import errors, make sure:
+
+* The virtual environment is activated
+* You are running the application from the `backend` directory
+* All dependencies have been installed
+
+### Model Not Found
+
+Check that the following file exists:
+
+```text
+backend/model/cnn_model.h5
+```
+
+If it does not exist, the application creates a placeholder model automatically.
+
+For real predictions, replace the placeholder with a trained model.
+
+### CORS Error
+
+Make sure:
+
+* The backend is running before the frontend
+* `Flask-CORS` is installed
+* The proxy configuration in `vite.config.js` is correct
+
+### Video Does Not Load
+
+Make sure:
+
+* The video format is supported
+* The backend server is running
+* There are no errors in the browser console
+
+Supported formats include:
+
+```text
+mp4
+avi
+mov
+mkv
+webm
+```
+
+## 📝 Important Notes
+
+* ⚠️ **Virtual environment required:** Python dependencies should be installed inside `.venv`
+* ⚠️ **Trained model required:** A trained CNN model is required for meaningful predictions
+* ⚠️ **Logical validation:** The system prevents decreasing water meter readings
+* ⚠️ **Prediction history:** Predictions are stored every `0.30` seconds
+
+## 🛠️ Technologies Used
 
 ### Backend
-- Flask 3.0.0
-- OpenCV 4.8.1.78
-- TensorFlow 2.14.0
-- Keras 3.10.0
-- NumPy 1.24.3
-- Pillow 10.1.0
+
+* Flask 3.0.0
+* OpenCV 4.8.1.78
+* TensorFlow 2.14.0
+* Keras 3.10.0
+* NumPy 1.24.3
+* Pillow 10.1.0
 
 ### Frontend
-- React 18.2.0
-- React Router 6.20.0
-- Axios 1.6.2
-- Vite 5.0.8
 
-## 📄 Licence
+* React 18.2.0
+* React Router 6.20.0
+* Axios 1.6.2
+* Vite 5.0.8
 
-Ce projet est développé dans le cadre d'un PFE / mémoire / projet industriel.
 
-## 👨‍💻 Développement
 
-Pour contribuer ou modifier le projet :
-
-1. Créer une branche pour vos modifications
-2. Tester vos changements localement
-3. Vérifier que tous les tests passent
-4. Créer une pull request
-
----
-
-**Bon développement ! 🚀**
+**Happy coding! 🚀**
