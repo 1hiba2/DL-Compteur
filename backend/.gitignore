@@ -1,0 +1,37 @@
+# Environnement virtuel
+.venv/
+venv/
+env/
+
+# Fichiers Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Fichiers de modèle (gros fichiers)
+model/*.h5
+model/*.pb
+model/*.tflite
+
+# Vidéos uploadées
+uploads/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
